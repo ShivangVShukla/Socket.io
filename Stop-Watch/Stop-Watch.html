@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stop-Watch</title>
+</head>
+<body>
+    <h1>0:0:0</h1>
+
+    <div>
+        <button onclick="start()">Start</button>
+        <button onclick="stop()">Stop</button>
+        <button onclick="reset()">Reset</button>
+    </div>
+
+    <script>
+        let h = 0;
+        let m = 0;
+        let s = 0;
+        let interval;
+
+        function displayTime(){
+            document.querySelector("h1").innerHTML = `${h}:${m}:${s}`;
+        }
+
+        function start(){
+            if(!interval){
+                interval = setInterval(() => {
+                    s++;
+                    if(s == 60){
+                        s = 0;
+                        m++;
+                    }
+                    if(m == 60){
+                        m = 0;
+                        h++;
+                    }
+                    displayTime();
+                }, 1000);
+            }
+        }
+
+        function stop(){
+            clearInterval(interval);
+            interval = null;
+        }
+
+        function reset(){
+            h = 0;
+            m = 0;
+            s = 0;
+            displayTime();
+            stop();
+        }
+
+        displayTime();
+    </script>
+</body>
+</html>

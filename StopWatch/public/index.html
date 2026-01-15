@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stop Watch</title>
+</head>
+<body>
+    <h1>00:00:00</h1>
+    <div>
+        <button onclick="start()">Start</button>
+        <button onclick="stop()">Stop</button>
+        <button onclick="reset()">Reset</button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+
+        function start() {
+            socket.emit('start');
+        }
+
+        function stop() {
+            socket.emit('stop');
+        }
+
+        function reset() {
+            socket.emit('reset');
+        }
+
+        socket.on('time', (data) => {
+            const pad = (num) => String(num).padStart(2, '0');
+            document.querySelector('h1').innerText =
+                `${pad(data.hours)}:${pad(data.minutes)}:${pad(data.seconds)}`;
+        });
+    </script>
+</body>
+</html>
